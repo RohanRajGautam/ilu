@@ -10,11 +10,12 @@
     <link rel="icon" href="./heart-icons/red-heart-32.png" type="image/png">
     <link rel="stylesheet" href="./styles.css">
 
-    <title>Ashesha</title>
+    <title>For Ashesha</title>
 
 </head>
 
-<body>
+<div class="valentine-container">
+    <h1 class="personalized-title">For Ashesha</h1>
     <form>
         <div class="wrapper">
             <input type="checkbox" id="ck1" onClick="check()" />
@@ -27,9 +28,16 @@
         </div>
     </form>
 
-    <audio src="./music/music.mp3"></audio>
+    <div id="secret-message" class="hidden">
+        <p>You make every day feel like Valentine's Day. ❤️</p>
+    </div>
+</div>
 
-    <script src="./script.js"></script>
+<div id="heart-container"></div>
+
+<audio src="./music/music.mp3" loop></audio>
+
+<script src="./script.js"></script>
 </body>
 
 </html>

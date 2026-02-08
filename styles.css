@@ -1,66 +1,98 @@
-@import url(https://fonts.googleapis.com/css?family=Shadows+Into+Light);
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Shadows+Into+Light&display=swap');
 
-@-webkit-keyframes throb {
-  0% {
-    -webkit-transform: scale(1);
-  }
-
-  35% {
-    -webkit-transform: scale(1.2);
-  }
-
-  85% {
-    -webkit-transform: scale(1);
-  }
+:root {
+  --primary: #ff4d6d;
+  --primary-dark: #c9184a;
+  --secondary: #ffccd5;
+  --text: #ffffff;
+  --glass: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.3);
 }
 
-@keyframes throb {
-  0% {
-    -webkit-transform: scale(1);
-  }
-
-  35% {
-    -webkit-transform: scale(1.2);
-  }
-
-  85% {
-    -webkit-transform: scale(1);
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   display: flex;
-  /* background: linear-gradient(to right, #f9a8d4, #f3c6c1, #c4d9e6); */
   align-items: center;
   justify-content: center;
-  width: 100vw;
-  height: 100vh;
-  font-family: "Shadows Into Light";
-  color: #111;
-  overflow: hidden;
-  transition: background 3s ease;
+  font-family: "Shadows Into Light", cursive;
+  background: linear-gradient(-45deg, #ff99ac, #ff4d6d, #c9184a, #800f2f);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  overflow: scroll;
+  color: var(--text);
+  transition: all 1s ease;
 }
 
-.wrapper {
-  width: 90vmin;
-  height: 90vmin;
-  position: relative;
-  margin: 5vmin auto;
-}
-
-@media (max-width: 600px) {
-  .wrapper {
-    width: 90vmin;
-    height: 90vmin;
-    position: relative;
-    left: -10px;
+/* for mobile */
+@media (max-width: 1024px) {
+  body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
   }
 }
 
-div.throb {
-  -webkit-animation: throb 0.5s infinite;
-  animation: throb 0.5s infinite;
-  animation-delay: 0.8s;
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.valentine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  padding: 4vmin;
+  margin: 4vmin;
+  border-radius: 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.personalized-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 10vmin;
+  margin-bottom: 2vmin;
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.wrapper {
+  width: 70vmin;
+  height: 70vmin;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 input[type="checkbox"] {
@@ -68,82 +100,170 @@ input[type="checkbox"] {
 }
 
 input[type="checkbox"]+label {
-  width: 30vmin;
-  height: 30vmin;
-  line-height: 30vmin;
+  width: 20vmin;
+  height: 20vmin;
+  line-height: 20vmin;
   display: inline-block;
   position: absolute;
-  font-size: 30vmin;
+  font-size: 15vmin;
   text-align: center;
-  transition: all 1s ease;
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  z-index: 2;
 }
 
 label {
-  text-shadow: 3vmin 3vmin 10vmin rgba(0, 0, 0, 0.5);
+  text-shadow: 2vmin 2vmin 5vmin rgba(0, 0, 0, 0.3);
+  color: white;
 }
 
 label:hover {
-  color: #c32a2a;
-  cursor: pointer;
+  transform: scale(1.1);
+  color: var(--secondary);
 }
 
-#ck1+label,
+#ck1+label {
+  left: 5vmin;
+  top: 10vmin;
+}
+
 #ck2+label {
-  border-radius: 50%;
-  top: 0;
+  right: 5vmin;
+  top: 10vmin;
+}
+
+#ck3+label {
+  bottom: 10vmin;
+  left: 50%;
+  margin-left: -10.5vmin;
 }
 
 #ck1:checked+label,
 #ck2:checked+label,
 #ck3:checked+label {
-  background: #c32a2a;
+  background: var(--primary);
   font-size: 0;
-  transition: all 1s ease;
-}
-
-#ck1+label {
-  left: 0;
-}
-
-#ck2+label {
-  right: 10vmin;
+  box-shadow: 0 0 30px var(--primary);
 }
 
 #ck1:checked+label,
 #ck2:checked+label {
-  width: 54vmin;
-  height: 54vmin;
+  width: 40vmin;
+  height: 40vmin;
   border-radius: 50%;
-  line-height: 54vmin;
+  top: 10vmin;
+}
+
+#ck1:checked+label {
+  left: 0;
 }
 
 #ck2:checked+label {
   right: 0;
 }
 
-#ck3+label {
-  bottom: 5vmin;
-  left: 50%;
-  margin: 0 -9vmin;
-  /* background-color: white; */
-}
-
 #ck3:checked+label {
-  width: 49.5vmin;
-  height: 49.5vmin;
-  bottom: 17.28vmin;
-  left: 29.16vmin;
+  width: 37vmin;
+  height: 37vmin;
+  bottom: 5vmin;
+  left: 16.5vmin;
   transform: rotate(45deg);
-  line-height: 4.86vmin;
+  margin-left: 0;
 }
 
-span {
-  display: inline-block;
-  text-align: left;
+.throb {
+  animation: heartThrob 1s infinite;
+}
+
+@keyframes heartThrob {
+  0% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.15);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.15);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+}
+
+#instruction {
   position: absolute;
-  bottom: 0vmin;
-  left: 0vmin;
-  margin-bottom: -3vmin;
-  font-size: 6vmin;
-  color: #999;
+  bottom: -5vmin;
+  font-size: 4vmin;
+  opacity: 0.7;
+  width: 100%;
+  text-align: center;
+}
+
+#secret-message {
+  margin-top: 4vmin;
+  font-size: 5vmin;
+  text-align: center;
+  transition: all 1s ease;
+  max-width: 60vmin;
+  font-family: 'Dancing Script', cursive;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Hearts Background */
+.heart {
+  position: absolute;
+  background-color: var(--primary);
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background-color: var(--primary);
+  border-radius: 50%;
+}
+
+.heart::before {
+  left: -8px;
+}
+
+.heart::after {
+  top: -8px;
+}
+
+@keyframes fly {
+  0% {
+    transform: rotate(45deg) translateY(0) scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: rotate(45deg) translateY(-100vh) scale(0.5);
+    opacity: 0;
+  }
 }
